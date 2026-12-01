@@ -22,7 +22,7 @@ class TelebirrApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => MockService(),
       child: MaterialApp(
-        title: 'Telebirr demo',
+        title: 'Telebirr',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.lightTheme,
         home: const SplashScreen(),
