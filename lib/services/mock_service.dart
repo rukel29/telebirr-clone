@@ -4,7 +4,7 @@ import '../models/transaction.dart';
 import '../models/user.dart';
 
 class MockService extends ChangeNotifier {
-  UserModel _user = UserModel(fullName: 'Abenezer Tadesse', phone: '0987083605', balance: 15750.50, pin: '123005');
+  UserModel _user = UserModel(fullName: 'Biruk Moges', phone: '0920637158', balance: 15750.50, pin: '206371');
 
   final List<Transaction> _transactions = [
     Transaction(id: '1', type: 'receive', title: 'Money Received', subtitle: 'From: Chala Tadesse', amount: 500.00, date: DateTime.now().subtract(const Duration(hours: 2)), status: 'success', recipientPhone: '0922334455', reference: 'RCV11A22BB'),
