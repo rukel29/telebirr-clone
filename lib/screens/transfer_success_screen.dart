@@ -86,7 +86,7 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> with Sing
                   child: Column(
                     children: [
                       const SizedBox(height: 24),
-                      ScaleTransition(scale: _check, child: Container(width: 76, height: 76, decoration: const BoxDecoration(color: AppTheme.brandGreen, shape: BoxShape.circle), child: const Icon(Icons.check, color: Colors.white, size: 44))),
+                      ScaleTransition(scale: _check, child: Container(width: 68, height: 68, decoration: const BoxDecoration(color: AppTheme.brandGreen, shape: BoxShape.circle), child: const Icon(Icons.check, color: Colors.white, size: 40))),
                       const SizedBox(height: 12),
                       FadeTransition(opacity: _g1, child: const Text('Successful', style: TextStyle(color: AppTheme.brandGreen, fontSize: 18, fontWeight: FontWeight.w600))),
                       const SizedBox(height: 40),
@@ -133,7 +133,7 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> with Sing
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                 child: SizedBox(
                   width: double.infinity,
                   height: 52,
