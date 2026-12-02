@@ -97,7 +97,11 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> with Sing
                           crossAxisAlignment: CrossAxisAlignment.baseline,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Text('-${widget.amount.toStringAsFixed(2)}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, color: AppTheme.textDark)),
+                            Text(
+  '-${widget.amount.toStringAsFixed(2).replaceAllMapped(
+    RegExp(r'\B(?=(\d{3})+(?!\d))'),
+    (match) => ',',
+  )}',style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w700, color: AppTheme.textDark)),
                             const SizedBox(width: 8),
                             const Text('(ETB)', style: TextStyle(fontSize: 16, color: AppTheme.textGrey)),
                           ],
