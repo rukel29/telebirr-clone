@@ -284,7 +284,6 @@ class _TransferSuccessScreenState
                         ),
                       ),
 
-                      const SizedBox(height: 10),
                       const SizedBox(height: 30),
 
                       // Total Deducted Amount
