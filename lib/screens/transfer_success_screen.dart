@@ -285,35 +285,6 @@ class _TransferSuccessScreenState
                       ),
 
                       const SizedBox(height: 10),
-
-                      // Demo Notice - only here
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.red.withValues(
-                            alpha: 0.10,
-                          ),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(
-                            color: Colors.red.withValues(
-                              alpha: 0.6,
-                            ),
-                          ),
-                        ),
-                        child: const Text(
-                          'DEMO – NOT A REAL TRANSACTION',
-                          style: TextStyle(
-                            color: Colors.red,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ),
-
                       const SizedBox(height: 30),
 
                       // Total Deducted Amount
