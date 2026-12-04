@@ -74,22 +74,29 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> with Sing
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: Row(
                   children: [
-                    TextButton.icon(onPressed: () => _toast('Receipt saved (demo)'), icon: const Icon(Icons.download, color: AppTheme.brandGreen, size: 20), label: const Text('Download', style: TextStyle(color: AppTheme.brandGreen, fontWeight: FontWeight.w600))),
+                    TextButton.icon(onPressed: () => _toast('Receipt saved (demo)'), icon: const Icon(Icons.download_outlined, color: AppTheme.brandGreen, size: 22), label: const Text('Download', style: TextStyle(color: AppTheme.brandGreen, fontWeight: FontWeight.w500, fontSize: 16))),
                     const Spacer(),
-                    TextButton.icon(onPressed: () => _toast('Share sheet (demo)'), icon: const Icon(Icons.share, color: AppTheme.brandGreen, size: 20), label: const Text('Share', style: TextStyle(color: AppTheme.brandGreen, fontWeight: FontWeight.w600))),
+                    TextButton.icon(onPressed: () => _toast('Share sheet (demo)'), icon: const Icon(Icons.share_outlined, color: AppTheme.brandGreen, size: 22), label: const Text('Share', style: TextStyle(color: AppTheme.brandGreen, fontWeight: FontWeight.w500, fontSize: 16))),
                   ],
                 ),
               ),
               Expanded(
-                child: SingleChildScrollView(
+                child: Stack(children: [
+                SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   child: Column(
                     children: [
-                      const SizedBox(height: 24),
-                      ScaleTransition(scale: _check, child: Container(width: 68, height: 68, decoration: const BoxDecoration(color: AppTheme.brandGreen, shape: BoxShape.circle), child: const Icon(Icons.check, color: Colors.white, size: 40))),
-                      const SizedBox(height: 12),
-                      FadeTransition(opacity: _g1, child: const Text('Successful', style: TextStyle(color: AppTheme.brandGreen, fontSize: 18, fontWeight: FontWeight.w600))),
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 18),
+                      ScaleTransition(scale: _check, child: Container(width: 52, height: 52, decoration: const BoxDecoration(color: AppTheme.brandGreen, shape: BoxShape.circle), child: const Icon(Icons.check, color: Colors.white, size: 32))),
+                      const SizedBox(height: 10),
+                      FadeTransition(opacity: _g1, child: const Text('Successful', style: TextStyle(color: AppTheme.brandGreen, fontSize: 16, fontWeight: FontWeight.w500))),
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(6), border: Border.all(color: Colors.red.withValues(alpha: 0.6))),
+                        child: const Text('DEMO \u2013 NOT A REAL TRANSACTION', style: TextStyle(color: Colors.red, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.5)),
+                      ),
+                      const SizedBox(height: 30),
                       FadeTransition(
                         opacity: _g1,
                         child: Row(
@@ -107,7 +114,7 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> with Sing
                           ],
                         ),
                       ),
-                      const SizedBox(height: 34),
+                      const SizedBox(height: 30),
                       const Divider(height: 1, color: AppTheme.divider),
                       const SizedBox(height: 18),
                       FadeTransition(
@@ -115,11 +122,11 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> with Sing
                         child: Column(
                           children: [
                             _row('Transaction Time:', _date),
-                            const SizedBox(height: 18),
+                            const SizedBox(height: 16),
                             _row('Transaction Type:', widget.type),
-                            const SizedBox(height: 18),
+                            const SizedBox(height: 16),
                             _row('Transaction To:', widget.to),
-                            const SizedBox(height: 18),
+                            const SizedBox(height: 16),
                             _row('Transaction Number:', widget.reference),
                           ],
                         ),
@@ -135,13 +142,26 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> with Sing
                     ],
                   ),
                 ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: Center(
+                      child: Transform.rotate(
+                        angle: -0.5,
+                        child: Text('DEMO', style: TextStyle(fontSize: 110, fontWeight: FontWeight.w900, letterSpacing: 8, color: Colors.red.withValues(alpha: 0.12))),
+                      ),
+                    ),
+                  ),
+                ),
+                ]),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: AppTheme.brandGreen), onPressed: _exiting ? null : _finish, child: const Text('Finished', style: TextStyle(fontSize: 16))),
+                child: Center(
+                  child: SizedBox(
+                    width: 170,
+                    height: 40,
+                    child: ElevatedButton(style: ElevatedButton.styleFrom(backgroundColor: AppTheme.brandGreen, foregroundColor: Colors.white, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))), onPressed: _exiting ? null : _finish, child: const Text('Finished', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600))),
+                  ),
                 ),
               ),
             ],
