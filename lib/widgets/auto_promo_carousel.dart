@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 
@@ -6,25 +7,57 @@ class PromoSlide {
   final String subtitle;
   final List<Color> gradient;
   final IconData? trailingIcon;
-  const PromoSlide({required this.title, required this.subtitle, required this.gradient, this.trailingIcon});
+  final String? image;
+
+  const PromoSlide({
+    required this.title,
+    required this.subtitle,
+    required this.gradient,
+    this.trailingIcon,
+    this.image,
+  });
 }
 
 const List<PromoSlide> kDefaultPromos = <PromoSlide>[
-  PromoSlide(title: 'Zemen GEBEYA', subtitle: 'Where Ethiopia Shops Digitally', gradient: [Color(0xFF0E5A2E), Color(0xFF1E7A3E)], trailingIcon: Icons.storefront),
-  PromoSlide(title: '5th Year Anniversary', subtitle: 'Play the Game and Win Big Reward', gradient: [Color(0xFFE0A800), Color(0xFF9CCC52)], trailingIcon: Icons.celebration),
-  PromoSlide(title: 'DStv on SuperSport', subtitle: 'Up to 35% OFF on data & airtime', gradient: [Color(0xFF1E7A3E), Color(0xFF0E5A2E)], trailingIcon: Icons.sports_soccer),
-  PromoSlide(title: 'telebirr Rewards', subtitle: 'Earn rewards on every transaction', gradient: [Color(0xFF1592D6), Color(0xFF0E7FBF)], trailingIcon: Icons.card_giftcard),
+  PromoSlide(
+    title: 'Link your telebirr with FAYDA',
+    subtitle: 'Link your telebirr with National ID',
+    gradient: [
+      Color(0xFF07546A),
+      Color(0xFF1592A0),
+    ],
+    trailingIcon: Icons.verified_user,
+    image: 'images/fayda_banner.jpg',
+  ),
+  PromoSlide(
+    title: 'Zemen GEBEYA',
+    subtitle: 'Where Ethiopia Shops Digitally',
+    gradient: [
+      Color(0xFF0E5A2E),
+      Color(0xFF1E7A3E),
+    ],
+    trailingIcon: Icons.storefront,
+    image: 'images/zemen_gebeya_banner.jpg',
+  ),
 ];
 
 class AutoPromoCarousel extends StatefulWidget {
   final List<PromoSlide> slides;
   final double height;
-  const AutoPromoCarousel({super.key, this.slides = kDefaultPromos, this.height = 116});
+
+  const AutoPromoCarousel({
+    super.key,
+    this.slides = kDefaultPromos,
+    this.height = 116,
+  });
+
   @override
-  State<AutoPromoCarousel> createState() => _AutoPromoCarouselState();
+  State<AutoPromoCarousel> createState() =>
+      _AutoPromoCarouselState();
 }
 
-class _AutoPromoCarouselState extends State<AutoPromoCarousel> {
+class _AutoPromoCarouselState
+    extends State<AutoPromoCarousel> {
   late final PageController _pc;
   Timer? _timer;
   int _i = 0;
@@ -38,12 +71,23 @@ class _AutoPromoCarouselState extends State<AutoPromoCarousel> {
 
   void _start() {
     _timer?.cancel();
+
     if (widget.slides.length <= 1) return;
-    _timer = Timer.periodic(const Duration(milliseconds: 3500), (_) {
-      if (!_pc.hasClients) return;
-      final next = (_i + 1) % widget.slides.length;
-      _pc.animateToPage(next, duration: const Duration(milliseconds: 450), curve: Curves.easeInOut);
-    });
+
+    _timer = Timer.periodic(
+      const Duration(milliseconds: 3500),
+      (_) {
+        if (!_pc.hasClients) return;
+
+        final next = (_i + 1) % widget.slides.length;
+
+        _pc.animateToPage(
+          next,
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeInOut,
+        );
+      },
+    );
   }
 
   @override
@@ -67,128 +111,127 @@ class _AutoPromoCarouselState extends State<AutoPromoCarousel> {
               setState(() => _i = v);
               _start();
             },
-            itemBuilder: (_, idx) => _buildSlide(widget.slides[idx]),
+            itemBuilder: (_, idx) =>
+                _buildSlide(widget.slides[idx]),
           ),
         ),
         const SizedBox(height: 10),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(widget.slides.length, (idx) {
-            final active = idx == _i;
-            return AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: active ? 16 : 6,
-              height: 6,
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              decoration: BoxDecoration(
-                color: active ? const Color(0xFF84C441) : Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(3),
-              ),
-            );
-          }),
+          children: List.generate(
+            widget.slides.length,
+            (idx) {
+              final active = idx == _i;
+
+              return AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                width: active ? 16 : 6,
+                height: 6,
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 3,
+                ),
+                decoration: BoxDecoration(
+                  color: active
+                      ? const Color(0xFF84C441)
+                      : Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              );
+            },
+          ),
         ),
       ],
     );
   }
 
   Widget _buildSlide(PromoSlide s) {
-  return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 4),
-    child: Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 18,
-        vertical: 12,
-      ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: s.gradient,
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 12,
         ),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  s.title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                const SizedBox(height: 7),
-                Text(
-                  s.subtitle,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 11,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Container(
-                  width: 65,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF84C441),
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                ),
-              ],
-            ),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: s.gradient,
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-          const SizedBox(width: 8),
-          Container(
-            width: 76,
-            height: 92,
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(13),
-              border: Border.all(
-                color: Colors.white70,
-                width: 2,
-              ),
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [
-                    Color(0xFF0E5A2E),
-                    Color(0xFF84C441),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(9),
-              ),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Expanded(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment:
+                    CrossAxisAlignment.start,
+                mainAxisAlignment:
+                    MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    s.trailingIcon ?? Icons.storefront,
-                    color: Colors.white,
-                    size: 31,
-                  ),
-                  const SizedBox(height: 5),
-                  const Text(
-                    'GEBEYA',
-                    style: TextStyle(
+                  Text(
+                    s.title,
+                    style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 8,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 7),
+                  Text(
+                    s.subtitle,
+                    style: TextStyle(
+                      color: Colors.white.withValues(
+                        alpha: 0.9,
+                      ),
+                      fontSize: 11,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: 65,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF84C441),
+                      borderRadius:
+                          BorderRadius.circular(5),
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: 8),
+            Expanded(
+              flex: 2,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: s.image != null
+                    ? Image.asset(
+                        s.image!,
+                        width: double.infinity,
+                        height: widget.height - 24,
+                        fit: BoxFit.cover,
+                        errorBuilder:
+                            (context, error, stackTrace) {
+                          return const Center(
+                            child: Icon(
+                              Icons.broken_image,
+                              color: Colors.white,
+                            ),
+                          );
+                        },
+                      )
+                    : Icon(
+                        s.trailingIcon ??
+                            Icons.storefront,
+                        color: Colors.white,
+                        size: 40,
+                      ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
