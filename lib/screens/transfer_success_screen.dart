@@ -418,11 +418,15 @@ class _TransferSuccessScreenState
                 child: Center(
                   child: SizedBox(
                     width: 170,
-                    height: 40,
+                    height: 52,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.brandGreen,
                         foregroundColor: Colors.white,
+                        minimumSize: const Size(170, 52),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 10,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
