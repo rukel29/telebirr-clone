@@ -115,7 +115,9 @@ class _AutoPromoCarouselState
                 _buildSlide(widget.slides[idx]),
           ),
         ),
+
         const SizedBox(height: 10),
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
@@ -147,89 +149,42 @@ class _AutoPromoCarouselState
   Widget _buildSlide(PromoSlide s) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 12,
-        ),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: s.gradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
-                mainAxisAlignment:
-                    MainAxisAlignment.center,
-                children: [
-                  Text(
-                    s.title,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                  const SizedBox(height: 7),
-                  Text(
-                    s.subtitle,
-                    style: TextStyle(
-                      color: Colors.white.withValues(
-                        alpha: 0.9,
-                      ),
-                      fontSize: 11,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: 65,
-                    height: 3,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF84C441),
-                      borderRadius:
-                          BorderRadius.circular(5),
-                    ),
-                  ),
-                ],
-              ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          width: double.infinity,
+          height: widget.height,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: s.gradient,
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              flex: 2,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(10),
-                child: s.image != null
-                    ? Image.asset(
-                        s.image!,
-                        width: double.infinity,
-                        height: widget.height - 24,
-                        fit: BoxFit.cover,
-                        errorBuilder:
-                            (context, error, stackTrace) {
-                          return const Center(
-                            child: Icon(
-                              Icons.broken_image,
-                              color: Colors.white,
-                            ),
-                          );
-                        },
-                      )
-                    : Icon(
-                        s.trailingIcon ??
-                            Icons.storefront,
+          ),
+          child: s.image != null
+              ? Image.asset(
+                  s.image!,
+                  width: double.infinity,
+                  height: widget.height,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.center,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const Center(
+                      child: Icon(
+                        Icons.broken_image,
                         color: Colors.white,
                         size: 40,
                       ),
-              ),
-            ),
-          ],
+                    );
+                  },
+                )
+              : Center(
+                  child: Icon(
+                    s.trailingIcon ?? Icons.storefront,
+                    color: Colors.white,
+                    size: 40,
+                  ),
+                ),
         ),
       ),
     );
