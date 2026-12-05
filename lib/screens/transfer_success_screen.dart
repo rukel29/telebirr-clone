@@ -29,10 +29,14 @@ class _TransferSuccessScreenState
     with SingleTickerProviderStateMixin {
 
   late final AnimationController _c;
-  late final Animation<double> _check, _g1, _g2, _g3;
+  late final Animation<double> _check;
+  late final Animation<double> _g1;
+  late final Animation<double> _g2;
+  late final Animation<double> _g3;
 
   bool _exiting = false;
 
+  // Original Service Fee calculation preserved.
   double get _serviceFee {
     final amount = widget.amount;
 
@@ -73,7 +77,10 @@ class _TransferSuccessScreenState
       duration: const Duration(milliseconds: 950),
     );
 
-    _check = Tween<double>(begin: 0.3, end: 1).animate(
+    _check = Tween<double>(
+      begin: 0.3,
+      end: 1,
+    ).animate(
       CurvedAnimation(
         parent: _c,
         curve: const Interval(
@@ -84,7 +91,10 @@ class _TransferSuccessScreenState
       ),
     );
 
-    _g1 = Tween<double>(begin: 0, end: 1).animate(
+    _g1 = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(
       CurvedAnimation(
         parent: _c,
         curve: const Interval(
@@ -95,7 +105,10 @@ class _TransferSuccessScreenState
       ),
     );
 
-    _g2 = Tween<double>(begin: 0, end: 1).animate(
+    _g2 = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(
       CurvedAnimation(
         parent: _c,
         curve: const Interval(
@@ -106,7 +119,10 @@ class _TransferSuccessScreenState
       ),
     );
 
-    _g3 = Tween<double>(begin: 0, end: 1).animate(
+    _g3 = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(
       CurvedAnimation(
         parent: _c,
         curve: const Interval(
@@ -141,10 +157,10 @@ class _TransferSuccessScreenState
     );
   }
 
-  void _toast(String m) {
+  void _toast(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(m),
+        content: Text(message),
         backgroundColor: AppTheme.brandGreen,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
@@ -156,16 +172,22 @@ class _TransferSuccessScreenState
 
   Widget _row(String label, String value) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: AppTheme.textGrey,
-            fontSize: 14,
+        Expanded(
+          flex: 5,
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: AppTheme.textGrey,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ),
-        Flexible(
+        Expanded(
+          flex: 5,
           child: Text(
             value,
             textAlign: TextAlign.right,
@@ -182,28 +204,34 @@ class _TransferSuccessScreenState
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Scaffold(
       backgroundColor: AppTheme.cardWhite,
+
       body: AnimatedOpacity(
         opacity: _exiting ? 0 : 1,
         duration: const Duration(milliseconds: 240),
+
         child: SafeArea(
           child: Column(
             children: [
+
+              // Top Download and Share
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 8,
-                  vertical: 4,
+                  vertical: 8,
                 ),
                 child: Row(
                   children: [
                     TextButton.icon(
                       onPressed: () =>
-                          _toast('Receipt saved (demo)'),
+                          _toast('Demo receipt'),
                       icon: const Icon(
                         Icons.download_outlined,
                         color: AppTheme.brandGreen,
-                        size: 22,
+                        size: 23,
                       ),
                       label: const Text(
                         'Download',
@@ -213,10 +241,12 @@ class _TransferSuccessScreenState
                         ),
                       ),
                     ),
+
                     const Spacer(),
+
                     TextButton.icon(
                       onPressed: () =>
-                          _toast('Share sheet (demo)'),
+                          _toast('Demo sharing'),
                       icon: const Icon(
                         Icons.share_outlined,
                         color: AppTheme.brandGreen,
@@ -234,6 +264,7 @@ class _TransferSuccessScreenState
                 ),
               ),
 
+              // Main content
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(
@@ -241,13 +272,42 @@ class _TransferSuccessScreenState
                   ),
                   child: Column(
                     children: [
-                      const SizedBox(height: 18),
 
+                      const SizedBox(height: 8),
+
+                      // Clear demo identification
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.orange.shade50,
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(
+                            color: Colors.orange.shade300,
+                          ),
+                        ),
+                        child: const Text(
+                          'DEMO - NOT A REAL TRANSACTION',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.deepOrange,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 24),
+
+                      // Success Icon
                       ScaleTransition(
                         scale: _check,
                         child: Container(
-                          width: 52,
-                          height: 52,
+                          width: 90,
+                          height: 90,
                           decoration: const BoxDecoration(
                             color: AppTheme.brandGreen,
                             shape: BoxShape.circle,
@@ -255,47 +315,56 @@ class _TransferSuccessScreenState
                           child: const Icon(
                             Icons.check,
                             color: Colors.white,
-                            size: 32,
+                            size: 54,
                           ),
                         ),
                       ),
 
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 16),
 
+                      // Successful
                       FadeTransition(
                         opacity: _g1,
                         child: const Text(
                           'Successful',
                           style: TextStyle(
                             color: AppTheme.brandGreen,
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
 
-                      const SizedBox(height: 30),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.095,
+                      ),
 
+                      // Amount
                       FadeTransition(
                         opacity: _g1,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          crossAxisAlignment:
+                              CrossAxisAlignment.baseline,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Text(
-                              '-${_formatAmount(_totalDeducted)}',
-                              style: const TextStyle(
-                                fontSize: 36,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.textDark,
+                            Flexible(
+                              child: Text(
+                                '-${_formatAmount(_totalDeducted)}',
+                                style: const TextStyle(
+                                  fontSize: 40,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppTheme.textDark,
+                                ),
                               ),
                             ),
+
                             const SizedBox(width: 8),
+
                             const Text(
                               '(ETB)',
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 15,
                                 color: AppTheme.textGrey,
                               ),
                             ),
@@ -303,27 +372,53 @@ class _TransferSuccessScreenState
                         ),
                       ),
 
-                      const SizedBox(height: 30),
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.085,
+                      ),
 
+                      // Divider
                       const Divider(
                         height: 1,
+                        thickness: 1,
                         color: AppTheme.divider,
                       ),
 
                       const SizedBox(height: 18),
 
+                      // Transaction Details
                       FadeTransition(
                         opacity: _g2,
                         child: Column(
                           children: [
-                            _row('Transaction Time:', _date),
-                            const SizedBox(height: 16),
-                            _row('Transaction Type:', widget.type),
-                            const SizedBox(height: 16),
-                            _row('Transaction To:', widget.to),
-                            const SizedBox(height: 16),
-                            _row('Transaction Number:', widget.reference),
-                            const SizedBox(height: 16),
+
+                            _row(
+                              'Transaction Time:',
+                              _date,
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            _row(
+                              'Transaction Type:',
+                              widget.type,
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            _row(
+                              'Transaction To:',
+                              widget.to,
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            _row(
+                              'Transaction Number:',
+                              widget.reference,
+                            ),
+
+                            const SizedBox(height: 20),
+
                             _row(
                               'Service Fee:',
                               '-${_formatAmount(_serviceFee)} ETB',
@@ -332,8 +427,9 @@ class _TransferSuccessScreenState
                         ),
                       ),
 
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 28),
 
+                      // QR Code label for demo
                       const Align(
                         alignment: Alignment.centerRight,
                         child: Row(
@@ -342,15 +438,15 @@ class _TransferSuccessScreenState
                             Icon(
                               Icons.qr_code,
                               color: AppTheme.brandGreen,
-                              size: 22,
+                              size: 25,
                             ),
-                            SizedBox(width: 6),
+                            SizedBox(width: 8),
                             Text(
-                              'QR Code',
+                              'Demo QR Code',
                               style: TextStyle(
                                 color: AppTheme.brandGreen,
                                 fontWeight: FontWeight.w700,
-                                fontSize: 14,
+                                fontSize: 15,
                               ),
                             ),
                           ],
@@ -359,6 +455,7 @@ class _TransferSuccessScreenState
 
                       const SizedBox(height: 24),
 
+                      // Promotional Banner
                       FadeTransition(
                         opacity: _g3,
                         child: const AutoPromoCarousel(),
@@ -370,37 +467,40 @@ class _TransferSuccessScreenState
                 ),
               ),
 
-              // Finished Button - corrected
+              // Finished Button
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                padding: const EdgeInsets.fromLTRB(
+                  20,
+                  8,
+                  20,
+                  16,
+                ),
                 child: Center(
                   child: SizedBox(
-                    width: 190,
-                    height: 58,
+                    width: screenWidth * 0.45 > 305
+                        ? 305
+                        : screenWidth * 0.45,
+                    height: 64,
                     child: ElevatedButton(
                       onPressed: _exiting ? null : _finish,
+
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.brandGreen,
                         foregroundColor: Colors.white,
-                        fixedSize: const Size(190, 58),
                         padding: EdgeInsets.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        visualDensity: VisualDensity.standard,
                         elevation: 2,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Center(
-                        child: Text(
-                          'Finished',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 18,
-                            height: 1.2,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
+
+                      child: const Text(
+                        'Finished',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
                         ),
                       ),
                     ),
