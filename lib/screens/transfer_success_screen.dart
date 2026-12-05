@@ -33,7 +33,6 @@ class _TransferSuccessScreenState
 
   bool _exiting = false;
 
-  // Service Fee calculation
   double get _serviceFee {
     final amount = widget.amount;
 
@@ -47,11 +46,9 @@ class _TransferSuccessScreenState
     return 0;
   }
 
-  // Total amount including service fee
   double get _totalDeducted =>
       widget.amount + _serviceFee;
 
-  // Format amount with commas
   String _formatAmount(double amount) {
     return amount.toStringAsFixed(2).replaceAllMapped(
       RegExp(r'\B(?=(\d{3})+(?!\d))'),
@@ -61,7 +58,6 @@ class _TransferSuccessScreenState
 
   String get _date {
     String two(int n) => n.toString().padLeft(2, '0');
-
     final d = widget.time;
 
     return '${d.year}/${two(d.month)}/${two(d.day)} '
@@ -194,8 +190,6 @@ class _TransferSuccessScreenState
         child: SafeArea(
           child: Column(
             children: [
-
-              // Download and Share
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 8,
@@ -215,7 +209,6 @@ class _TransferSuccessScreenState
                         'Download',
                         style: TextStyle(
                           color: AppTheme.brandGreen,
-                          fontWeight: FontWeight.w500,
                           fontSize: 16,
                         ),
                       ),
@@ -233,7 +226,6 @@ class _TransferSuccessScreenState
                         'Share',
                         style: TextStyle(
                           color: AppTheme.brandGreen,
-                          fontWeight: FontWeight.w500,
                           fontSize: 16,
                         ),
                       ),
@@ -249,10 +241,8 @@ class _TransferSuccessScreenState
                   ),
                   child: Column(
                     children: [
-
                       const SizedBox(height: 18),
 
-                      // Success Icon
                       ScaleTransition(
                         scale: _check,
                         child: Container(
@@ -286,14 +276,11 @@ class _TransferSuccessScreenState
 
                       const SizedBox(height: 30),
 
-                      // Total Deducted Amount
                       FadeTransition(
                         opacity: _g1,
                         child: Row(
-                          mainAxisAlignment:
-                              MainAxisAlignment.center,
-                          crossAxisAlignment:
-                              CrossAxisAlignment.baseline,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
                             Text(
@@ -325,40 +312,18 @@ class _TransferSuccessScreenState
 
                       const SizedBox(height: 18),
 
-                      // Transaction Details
                       FadeTransition(
                         opacity: _g2,
                         child: Column(
                           children: [
-                            _row(
-                              'Transaction Time:',
-                              _date,
-                            ),
-
+                            _row('Transaction Time:', _date),
                             const SizedBox(height: 16),
-
-                            _row(
-                              'Transaction Type:',
-                              widget.type,
-                            ),
-
+                            _row('Transaction Type:', widget.type),
                             const SizedBox(height: 16),
-
-                            _row(
-                              'Transaction To:',
-                              widget.to,
-                            ),
-
+                            _row('Transaction To:', widget.to),
                             const SizedBox(height: 16),
-
-                            _row(
-                              'Transaction Number:',
-                              widget.reference,
-                            ),
-
+                            _row('Transaction Number:', widget.reference),
                             const SizedBox(height: 16),
-
-                            // Service Fee
                             _row(
                               'Service Fee:',
                               '-${_formatAmount(_serviceFee)} ETB',
@@ -369,7 +334,6 @@ class _TransferSuccessScreenState
 
                       const SizedBox(height: 24),
 
-                      // QR Code
                       const Align(
                         alignment: Alignment.centerRight,
                         child: Row(
@@ -395,7 +359,6 @@ class _TransferSuccessScreenState
 
                       const SizedBox(height: 24),
 
-                      // Promo Carousel
                       FadeTransition(
                         opacity: _g3,
                         child: const AutoPromoCarousel(),
@@ -407,36 +370,37 @@ class _TransferSuccessScreenState
                 ),
               ),
 
-              // Finished Button
+              // Finished Button - corrected
               Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  20,
-                  0,
-                  20,
-                  20,
-                ),
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                 child: Center(
                   child: SizedBox(
-                    width: 170,
-                    height: 52,
+                    width: 190,
+                    height: 58,
                     child: ElevatedButton(
+                      onPressed: _exiting ? null : _finish,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.brandGreen,
                         foregroundColor: Colors.white,
-                        minimumSize: const Size(170, 52),
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 10,
-                        ),
+                        fixedSize: const Size(190, 58),
+                        padding: EdgeInsets.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        visualDensity: VisualDensity.standard,
+                        elevation: 2,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      onPressed: _exiting ? null : _finish,
-                      child: const Text(
-                        'Finished',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                      child: const Center(
+                        child: Text(
+                          'Finished',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 18,
+                            height: 1.2,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ),
