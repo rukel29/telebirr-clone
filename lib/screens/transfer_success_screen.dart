@@ -275,33 +275,7 @@ class _TransferSuccessScreenState
 
                       const SizedBox(height: 8),
 
-                      // Clear demo identification
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 7,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.orange.shade50,
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(
-                            color: Colors.orange.shade300,
-                          ),
-                        ),
-                        child: const Text(
-                          'DEMO - NOT A REAL TRANSACTION',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.deepOrange,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ),
-
-                      const SizedBox(height: 24),
-
+                     
                       // Success Icon
                       ScaleTransition(
                         scale: _check,
