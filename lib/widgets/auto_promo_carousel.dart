@@ -56,8 +56,7 @@ class AutoPromoCarousel extends StatefulWidget {
       _AutoPromoCarouselState();
 }
 
-class _AutoPromoCarouselState
-    extends State<AutoPromoCarousel> {
+class _AutoPromoCarouselState extends State<AutoPromoCarousel> {
   late final PageController _pc;
   Timer? _timer;
   int _i = 0;
@@ -77,7 +76,7 @@ class _AutoPromoCarouselState
     _timer = Timer.periodic(
       const Duration(milliseconds: 3500),
       (_) {
-        if (!_pc.hasClients) return;
+        if (!mounted || !_pc.hasClients) return;
 
         final next = (_i + 1) % widget.slides.length;
 
@@ -99,11 +98,16 @@ class _AutoPromoCarouselState
 
   @override
   Widget build(BuildContext context) {
+    if (widget.slides.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
           height: widget.height,
+          width: double.infinity,
           child: PageView.builder(
             controller: _pc,
             itemCount: widget.slides.length,
@@ -111,8 +115,9 @@ class _AutoPromoCarouselState
               setState(() => _i = v);
               _start();
             },
-            itemBuilder: (_, idx) =>
-                _buildSlide(widget.slides[idx]),
+            itemBuilder: (context, index) {
+              return _buildSlide(widget.slides[index]);
+            },
           ),
         ),
 
@@ -122,8 +127,8 @@ class _AutoPromoCarouselState
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
             widget.slides.length,
-            (idx) {
-              final active = idx == _i;
+            (index) {
+              final active = index == _i;
 
               return AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
@@ -146,31 +151,28 @@ class _AutoPromoCarouselState
     );
   }
 
-  Widget _buildSlide(PromoSlide s) {
+  Widget _buildSlide(PromoSlide slide) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(14),
-        child: Container(
+        child: SizedBox(
           width: double.infinity,
           height: widget.height,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: s.gradient,
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: s.image != null
+          child: slide.image != null
               ? Image.asset(
-                  s.image!,
+                  slide.image!,
                   width: double.infinity,
                   height: widget.height,
                   fit: BoxFit.contain,
                   alignment: Alignment.center,
+                  gaplessPlayback: true,
+                  filterQuality: FilterQuality.high,
                   errorBuilder: (context, error, stackTrace) {
-                    return const Center(
-                      child: Icon(
+                    return Container(
+                      color: slide.gradient.first,
+                      alignment: Alignment.center,
+                      child: const Icon(
                         Icons.broken_image,
                         color: Colors.white,
                         size: 40,
@@ -178,9 +180,17 @@ class _AutoPromoCarouselState
                     );
                   },
                 )
-              : Center(
+              : Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: slide.gradient,
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                  ),
+                  alignment: Alignment.center,
                   child: Icon(
-                    s.trailingIcon ?? Icons.storefront,
+                    slide.trailingIcon ?? Icons.storefront,
                     color: Colors.white,
                     size: 40,
                   ),
