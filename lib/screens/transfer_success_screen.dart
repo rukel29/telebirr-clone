@@ -416,7 +416,7 @@ class _TransferSuccessScreenState
                             ),
                             SizedBox(width: 8),
                             Text(
-                              'Demo QR Code',
+                              'QR Code',
                               style: TextStyle(
                                 color: AppTheme.brandGreen,
                                 fontWeight: FontWeight.w700,
