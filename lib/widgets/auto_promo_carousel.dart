@@ -170,7 +170,13 @@ class _AutoPromoCarouselState extends State<AutoPromoCarousel> {
                   filterQuality: FilterQuality.high,
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
-                      color: slide.gradient.first,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: slide.gradient,
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
                       alignment: Alignment.center,
                       child: const Icon(
                         Icons.broken_image,
