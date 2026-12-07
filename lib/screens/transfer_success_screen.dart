@@ -362,19 +362,8 @@ class _TransferSuccessScreenState
                                       color: AppTheme.textGrey,
                                     ),
                                   ),
-                                ],
+                               ],
                               ),
-                            ),
-                          ),
-
-                          // Demo label
-                          const Text(
-                            'DEMO • NOT A REAL TRANSACTION',
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.8,
                             ),
                           ),
 
