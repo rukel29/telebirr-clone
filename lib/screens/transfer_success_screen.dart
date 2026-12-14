@@ -226,7 +226,6 @@ class _TransferSuccessScreenState
 
               return Column(
                 children: [
-
                   // Download and Share
                   SizedBox(height: 78 * scale),
 
@@ -298,7 +297,6 @@ class _TransferSuccessScreenState
                       physics: const ClampingScrollPhysics(),
                       child: Column(
                         children: [
-
                           // Success
                           FadeTransition(
                             opacity: _g1,
@@ -474,8 +472,12 @@ class _TransferSuccessScreenState
                           ),
 
                           SizedBox(height: 12 * scale),
+                        ],
+                      ),
+                    ),
+                  ),
 
-                          // Finished button
+                  // Finished button
                   Padding(
                     padding: EdgeInsets.only(
                       bottom: 61 * scale,
@@ -484,11 +486,9 @@ class _TransferSuccessScreenState
                       width: 317 * scale,
                       height: 74 * scale,
                       child: ElevatedButton(
-                        onPressed:
-                            _exiting ? null : _finish,
+                        onPressed: _exiting ? null : _finish,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              AppTheme.brandGreen,
+                          backgroundColor: AppTheme.brandGreen,
                           foregroundColor: Colors.white,
                           padding: EdgeInsets.zero,
                           elevation: 2,
