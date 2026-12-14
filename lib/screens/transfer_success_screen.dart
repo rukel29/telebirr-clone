@@ -222,8 +222,6 @@ class _TransferSuccessScreenState
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
-
-              // Reference image width: 690px
               final scale = width / 690;
 
               return Column(
@@ -263,9 +261,7 @@ class _TransferSuccessScreenState
                               ),
                             ),
                           ),
-
                           const Spacer(),
-
                           SizedBox(
                             width: 110 * scale,
                             child: TextButton.icon(
@@ -296,14 +292,14 @@ class _TransferSuccessScreenState
 
                   SizedBox(height: 19 * scale),
 
-                  // Main content
+                  // Scrollable main content
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const ClampingScrollPhysics(),
                       child: Column(
                         children: [
 
-                          // Success icon and text
+                          // Success
                           FadeTransition(
                             opacity: _g1,
                             child: Column(
@@ -325,9 +321,7 @@ class _TransferSuccessScreenState
                                     ),
                                   ),
                                 ),
-
                                 SizedBox(height: 10 * scale),
-
                                 Text(
                                   'Successful',
                                   style: TextStyle(
@@ -340,7 +334,6 @@ class _TransferSuccessScreenState
                             ),
                           ),
 
-                          // Gap before amount
                           SizedBox(height: 172 * scale),
 
                           // Amount
@@ -375,7 +368,6 @@ class _TransferSuccessScreenState
                             ),
                           ),
 
-                          // Gap before transaction details
                           SizedBox(height: 118 * scale),
 
                           // Transaction details
@@ -392,7 +384,6 @@ class _TransferSuccessScreenState
                                     thickness: 1,
                                     color: AppTheme.divider,
                                   ),
-
                                   SizedBox(height: 20 * scale),
 
                                   _row(
@@ -400,7 +391,6 @@ class _TransferSuccessScreenState
                                     _date,
                                     scale: scale,
                                   ),
-
                                   SizedBox(height: 34 * scale),
 
                                   _row(
@@ -408,7 +398,6 @@ class _TransferSuccessScreenState
                                     widget.type,
                                     scale: scale,
                                   ),
-
                                   SizedBox(height: 34 * scale),
 
                                   _row(
@@ -416,7 +405,6 @@ class _TransferSuccessScreenState
                                     widget.to,
                                     scale: scale,
                                   ),
-
                                   SizedBox(height: 34 * scale),
 
                                   _row(
@@ -424,7 +412,6 @@ class _TransferSuccessScreenState
                                     widget.reference,
                                     scale: scale,
                                   ),
-
                                   SizedBox(height: 34 * scale),
 
                                   _row(
@@ -468,7 +455,6 @@ class _TransferSuccessScreenState
                             ),
                           ),
 
-                          // Gap before advertisement
                           SizedBox(height: 41 * scale),
 
                           // Advertisement
@@ -487,8 +473,7 @@ class _TransferSuccessScreenState
                             ),
                           ),
 
-                          // Gap before button
-                          SizedBox(height: 117 * scale),
+                          SizedBox(height: 12 * scale),
 
                           // Finished button
                   Padding(
